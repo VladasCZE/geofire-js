@@ -12,10 +12,7 @@
     "noImplicitAny": false,
     "outDir": "dist",
     "sourceMap": false,
-    "target": "es2015",
-    "typeRoots": [
-      "node_modules/@types"
-    ]
+    "target": "es2015"
   },
   "include": [
     "src"
