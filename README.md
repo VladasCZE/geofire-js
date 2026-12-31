@@ -48,7 +48,7 @@ $ npm install path/to/geofire-common-7.0.0.tgz path/to/geofire-7.0.0.tgz firebas
 ```
 
 Install both tarballs in the same command. `geofire` depends on `geofire-common` `7.0.0`, which is
-not on npm either. `geofire` requires `firebase` `12.18.0` exactly, and npm selects that version.
+not on npm either. `geofire` requires `firebase` `13.5.1` exactly, and npm selects that version.
 
 ### HTML
 
@@ -62,8 +62,8 @@ GeoFire and the `firebase/database` module that GeoFire imports:
 <script type="importmap">
   {
     "imports": {
-      "firebase/app": "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js",
-      "firebase/database": "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js",
+      "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
+      "firebase/database": "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js",
       "geofire": "https://my-firebase-project.web.app/geofire-7.0.0.js"
     }
   }
