@@ -17,8 +17,6 @@ queries.
 If you're looking to use this library with **Cloud Firestore**, see the documentation on 
 [implementing geoqueries on Firestore](https://firebase.google.com/docs/firestore/solutions/geoqueries).
 
-GeoFire is designed as a lightweight add-on to Firebase. To keep things simple, GeoFire stores data
-
 A compatible GeoFire client is also available for [Objective-C](https://github.com/firebase/geofire-objc)
 and [Java](https://github.com/firebase/geofire-java).
 
@@ -33,24 +31,58 @@ and [Java](https://github.com/firebase/geofire-java).
 
 ## Add GeoFire to your project
 
-Since this package is not published on npm, you can install it directly from GitHub along with the Firebase peer dependency:
+This package is not published on npm. The `geofire` package on npm is the original project, and its
+newest version is `6.0.0`. To use this fork, build it from source and pack it into tarballs:
 
 ```bash
-$ npm install github:VladasCZE/geofire-js firebase --save
+$ git clone https://github.com/VladasCZE/geofire-js.git
+$ cd geofire-js
+$ npm install                                  # installs the dependencies and builds both packages
+$ npm pack --workspaces --pack-destination ..  # writes the two tarballs next to the clone
 ```
+
+Then install both tarballs in your own project, along with the Firebase peer dependency:
+
+```bash
+$ npm install path/to/geofire-common-7.0.0.tgz path/to/geofire-7.0.0.tgz firebase --save
+```
+
+Install both tarballs in the same command. `geofire` depends on `geofire-common` `7.0.0`, which is
+not on npm either. `geofire` requires `firebase` `12.18.0` exactly, and npm selects that version.
 
 ### HTML
 
-Alternatively, you can include GeoFire in your HTML. To do so download a minified or non-minified version of GeoFire from the [releases page of this GitHub repository](https://github.com/VladasCZE/geofire-js/releases). Then, deploy it to Hosting in your Firebase project. 
+Alternatively, you can load GeoFire in the browser as an ES module. To do so download
+`geofire-7.0.0.js` from the [releases page of this GitHub repository](https://github.com/VladasCZE/geofire-js/releases).
+Then, deploy it to Hosting in your Firebase project. An import map tells the browser where to find
+GeoFire and the `firebase/database` module that GeoFire imports:
 
 ```html
-<!-- Firebase (Compat) -->
-<script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-database-compat.js"></script>
+<!-- GeoFire and Firebase (TODO: substitute in your own project id) -->
+<script type="importmap">
+  {
+    "imports": {
+      "firebase/app": "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js",
+      "firebase/database": "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js",
+      "geofire": "https://my-firebase-project.web.app/geofire-7.0.0.js"
+    }
+  }
+</script>
 
-<!-- GeoFire -->
-<script src="https://my-firebase-project.web.app/geofire-7.0.0.min.js"></script>
+<script type="module">
+  import { initializeApp } from "firebase/app";
+  import { getDatabase, ref } from "firebase/database";
+  import { GeoFire } from "geofire";
+
+  const app = initializeApp({ /* your Firebase config */ });
+  const geoFire = new GeoFire(ref(getDatabase(app), "locations"));
+</script>
 ```
+
+Do not load GeoFire with a plain `<script src>` tag next to the Firebase compat scripts.
+`geofire-7.0.0.js` is an ES module, so a plain script tag cannot load it. `geofire-7.0.0.min.js` is
+a UMD build that expects the Firebase Modular SDK on a global `firebase.database`, and the compat
+scripts define a different API there.
 
 
 ## Documentation

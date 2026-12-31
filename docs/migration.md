@@ -53,23 +53,10 @@ const dbRef = ref(getDatabase(app));
 const geoFire = new GeoFire(dbRef);
 ```
 
-**For UMD Script Users:**
-If you are loading the GeoFire UMD build via a `<script>` tag, you must now ensure that Firebase is loaded *before* GeoFire, as GeoFire expects the global `firebase.database` object to be available.
+**For Script Tag Users:**
+The GeoFire UMD build (`geofire.min.js`) expects the Firebase Modular SDK on a global `firebase.database` object. Firebase's CDN scripts do not define that global. The compat scripts do define `firebase.database`, but with the namespaced API, so GeoFire loads and then fails on its first database call with an error such as `update is not a function`.
 
-```html
-<!-- 1. Load Firebase Compat via CDN -->
-<script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-database-compat.js"></script>
-
-<!-- 2. Load GeoFire (now much smaller and unbundled) -->
-<script src="path/to/geofire.min.js"></script>
-
-<script>
-  firebase.initializeApp({ /* config */ });
-  var dbRef = firebase.database().ref();
-  var geoFire = new geofire.GeoFire(dbRef);
-</script>
-```
+Load GeoFire as an ES module with an import map instead, as shown in the [README](../README.md#html).
 
 ## `5.x.x` to `6.x.x`
 
