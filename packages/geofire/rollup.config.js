@@ -24,6 +24,10 @@ const completeBuilds = [{
       {
         file: pkg.module,
         format: 'es'
+      },
+      {
+        file: pkg.exports['.'].import,
+        format: 'es'
       }
     ],
     plugins
