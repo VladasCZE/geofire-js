@@ -231,7 +231,7 @@ export class GeoQuery {
     // Validate and save the new query criteria
     validateCriteria(newQueryCriteria);
     this._center = newQueryCriteria.center || this._center;
-    this._radius = newQueryCriteria.radius || this._radius;
+    this._radius = newQueryCriteria.radius ?? this._radius;
 
     // Loop through all of the locations in the query, update their distance from the center of the
     // query, and fire any appropriate events
