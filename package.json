@@ -4,6 +4,7 @@
   "description": "Monorepo for geofire",
   "private": true,
   "scripts": {
+    "prepare": "npm run build --workspace=geofire-common && npm run build --workspace=geofire",
     "build": "lerna run build",
     "lint": "lerna run lint",
     "test": "lerna run test",
