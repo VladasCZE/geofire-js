@@ -6,6 +6,16 @@
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-2.2.1.min.js"></script>
 
+    <!-- GeoFire, from the local build, and the Firebase module that GeoFire imports -->
+    <script type="importmap">
+      {
+        "imports": {
+          "geofire": "../../packages/geofire/dist/geofire/index.esm.js",
+          "firebase/database": "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js"
+        }
+      }
+    </script>
+
     <!-- Custom JS -->
     <script type="module" src="js/queryBuilder.js"></script>
 
