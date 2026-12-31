@@ -44,16 +44,16 @@ $ npm pack --workspaces --pack-destination ..  # writes the two tarballs next to
 Then install both tarballs in your own project, along with the Firebase peer dependency:
 
 ```bash
-$ npm install path/to/geofire-common-7.0.0.tgz path/to/geofire-7.0.0.tgz firebase --save
+$ npm install path/to/geofire-common-8.0.0.tgz path/to/geofire-8.0.0.tgz firebase --save
 ```
 
-Install both tarballs in the same command. `geofire` depends on `geofire-common` `7.0.0`, which is
+Install both tarballs in the same command. `geofire` depends on `geofire-common` `8.0.0`, which is
 not on npm either. `geofire` requires `firebase` `13.5.1` exactly, and npm selects that version.
 
 ### HTML
 
 Alternatively, you can load GeoFire in the browser as an ES module. To do so download
-`geofire-7.0.0.js` from the [releases page of this GitHub repository](https://github.com/VladasCZE/geofire-js/releases).
+`geofire-8.0.0.js` from the [releases page of this GitHub repository](https://github.com/VladasCZE/geofire-js/releases).
 Then, deploy it to Hosting in your Firebase project. An import map tells the browser where to find
 GeoFire and the `firebase/database` module that GeoFire imports:
 
@@ -64,7 +64,7 @@ GeoFire and the `firebase/database` module that GeoFire imports:
     "imports": {
       "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
       "firebase/database": "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js",
-      "geofire": "https://my-firebase-project.web.app/geofire-7.0.0.js"
+      "geofire": "https://my-firebase-project.web.app/geofire-8.0.0.js"
     }
   }
 </script>
@@ -80,7 +80,7 @@ GeoFire and the `firebase/database` module that GeoFire imports:
 ```
 
 Do not load GeoFire with a plain `<script src>` tag next to the Firebase compat scripts.
-`geofire-7.0.0.js` is an ES module, so a plain script tag cannot load it. `geofire-7.0.0.min.js` is
+`geofire-8.0.0.js` is an ES module, so a plain script tag cannot load it. `geofire-8.0.0.min.js` is
 a UMD build that expects the Firebase Modular SDK on a global `firebase.database`, and the compat
 scripts define a different API there.
 

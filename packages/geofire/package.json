@@ -1,7 +1,7 @@
 {
   "name": "geofire",
   "description": "Location-based querying and filtering using Firebase",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "private": true,
   "scripts": {
     "build": "rollup -c",
@@ -48,7 +48,7 @@
   ],
   "dependencies": {
     "@firebase/database-types": "1.0.23",
-    "geofire-common": "7.0.0"
+    "geofire-common": "8.0.0"
   },
   "peerDependencies": {
     "firebase": "13.5.1"
