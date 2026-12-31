@@ -10,7 +10,7 @@
     "moduleResolution": "bundler",
     "strict": true,
     "noImplicitAny": false,
-    "outDir": "dist",
+    "outDir": "dist/geofire",
     "sourceMap": false,
     "target": "es2015"
   },
