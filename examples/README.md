@@ -15,9 +15,17 @@ and [Java](https://github.com/firebase/geofire-java).
 
 ## Running Locally
 
-To run the following examples locally, clone this entire `geofire` repository
-and then simply open each example's respective `index.html` file in the browser
-of your choice.
+The examples load GeoFire from the local build in `packages/geofire/dist`. They are
+JavaScript modules, and a browser does not load modules from a `file://` page, so
+serve the repository over HTTP.
+
+1. Clone this repository.
+2. In the repository root, run `npm install` and then `npm run build`.
+3. In the JavaScript file of the example, set `apiKey`, `databaseURL`, and `projectId`
+   to the values of your Firebase project.
+4. In the repository root, start a static HTTP server, for example `npx http-server`.
+5. Open the example under the address that the server prints, for example
+   `http://localhost:8080/examples/fish1/index.html`.
 
 ## [fish1 - Writing To and Reading From GeoFire](fish1/)
 

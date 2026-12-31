@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js';
 import { getDatabase, ref, push, onValue, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js';
-import { GeoFire } from 'https://unpkg.com/geofire@7.0.0/dist/geofire/index.esm.js';
+import { GeoFire } from 'geofire';
 
 // Initialize the Firebase SDK
   const app = initializeApp({
@@ -19,7 +19,7 @@ import { GeoFire } from 'https://unpkg.com/geofire@7.0.0/dist/geofire/index.esm.
   $("#addfish").on("submit", function() {
     var lat = parseFloat($("#addlat").val());
     var lon = parseFloat($("#addlon").val());
-    var myID = "fish-" + firebaseRef.push().key;
+    var myID = "fish-" + push(firebaseRef).key;
 
     geoFireInstance.set(myID, [lat, lon]).then(function() {
       log(myID + ": setting position to [" + lat + "," + lon + "]");

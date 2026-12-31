@@ -6,6 +6,16 @@
     <!-- RSVP -->
     <script src="https://unpkg.com/rsvp@3.1.0/dist/rsvp.min.js"></script>
 
+    <!-- GeoFire, from the local build, and the Firebase module that GeoFire imports -->
+    <script type="importmap">
+      {
+        "imports": {
+          "geofire": "../../packages/geofire/dist/geofire/index.esm.js",
+          "firebase/database": "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js"
+        }
+      }
+    </script>
+
     <!-- Custom JS -->
     <script type="module" src="js/fish3.js"></script>
 

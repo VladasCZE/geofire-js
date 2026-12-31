@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js';
 import { getDatabase, ref, push, onValue, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js';
-import { GeoFire } from 'https://unpkg.com/geofire@7.0.0/dist/geofire/index.esm.js';
+import { GeoFire } from 'geofire';
 
 // Initialize the Firebase SDK
   const app = initializeApp({

@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js';
-import { getDatabase, ref, push, onValue, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js';
-import { GeoFire } from 'https://unpkg.com/geofire@7.0.0/dist/geofire/index.esm.js';
+import { getDatabase, ref, push, child, onValue, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js';
+import { GeoFire } from 'geofire';
 
 // Initialize the Firebase SDK
   const app = initializeApp({
@@ -37,7 +37,7 @@ import { GeoFire } from 'https://unpkg.com/geofire@7.0.0/dist/geofire/index.esm.
 
       // When the user disconnects from Firebase (e.g. closes the app, exits the browser),
       // remove their GeoFire entry
-      firebaseRef.child(username).onDisconnect().remove();
+      onDisconnect(child(firebaseRef, username)).remove();
 
       log("Added handler to remove user " + username + " from GeoFire when you leave this page.");
     }).catch(function(error) {
