@@ -1,5 +1,5 @@
-import commonjs from 'rollup-plugin-commonjs';
-import resolveModule from 'rollup-plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import resolveModule from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
 import terser from '@rollup/plugin-terser';
 import { createRequire } from 'module';
