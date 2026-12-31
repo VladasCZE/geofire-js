@@ -47,11 +47,11 @@
     "package.json"
   ],
   "dependencies": {
-    "@firebase/database-types": "1.0.22",
+    "@firebase/database-types": "1.0.23",
     "geofire-common": "7.0.0"
   },
   "peerDependencies": {
-    "firebase": "12.18.0"
+    "firebase": "13.5.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -62,7 +62,7 @@
     "chai": "6.2.2",
     "coveralls": "3.1.1",
     "eslint": "10.10.0",
-    "firebase": "12.18.0",
+    "firebase": "13.5.1",
     "jsdom": "30.0.1",
     "jsdom-global": "3.0.2",
     "mocha": "11.8.0",
