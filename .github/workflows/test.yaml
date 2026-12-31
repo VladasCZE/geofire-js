@@ -26,6 +26,6 @@ jobs:
       - run: npm run lint
       - name: Run tests against emulator
         run: |
-          npm install -g firebase-tools
+          npm install -g --min-release-age=7 firebase-tools@16.0.1
           firebase emulators:exec --only database --project fake-project-id 'npm run test'
       - run: npm run coverage
