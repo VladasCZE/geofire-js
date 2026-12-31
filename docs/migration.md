@@ -3,6 +3,44 @@
 Below are instructions for migrating from one version of GeoFire to another. If you are upgrading
 several versions at once, make sure you follow the migration instructions for all upgrades.
 
+## `7.x.x` to `8.x.x`
+
+GeoFire `8.0.0` has two breaking changes. Both affect how you install and import GeoFire. The
+methods of `GeoFire` and `GeoQuery` keep the same signatures.
+
+### Firebase `13.5.1` is required
+The `firebase` peer dependency is now exactly `13.5.1`. GeoFire `7.0.0` required `12.18.0`, which
+installs a version of `@grpc/grpc-js` with known high severity vulnerabilities. If your project
+stays on `firebase` `12.18.0`, `npm install` stops with an `ERESOLVE` error.
+
+Upgrade GeoFire and Firebase in the same command:
+
+```bash
+$ npm install path/to/geofire-common-8.0.0.tgz path/to/geofire-8.0.0.tgz firebase@13.5.1 --save
+```
+
+If you load Firebase from a CDN, change the version in your import map to `13.5.1` too. Firebase
+`13` is a new major version, so check its release notes for changes that affect the rest of your app.
+
+### Files under `dist` can no longer be imported
+The `geofire` package now has an `exports` map. `import` loads the ES module build and `require()`
+loads the CommonJS build. Any other path inside the package, except `geofire/package.json`, fails
+with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Import from the package name instead:
+
+```js
+// GeoFire 7.x.x
+import { GeoFire } from 'geofire/dist/geofire/index.esm.js';
+
+// GeoFire 8.x.x
+import { GeoFire } from 'geofire';
+```
+
+### A radius of `0` now takes effect
+This is a bug fix, but it can change what your app does. `GeoQuery.updateCriteria({ radius: 0 })`
+used to keep the old radius. It now sets the radius to `0`, and `key_exited` fires for each key that
+is no longer in the query.
+
+
 ## `6.x.x` to `7.x.x`
 
 GeoFire `7.0.0` introduces modern JavaScript and TypeScript enhancements. As a result, there are two primary breaking changes you need to be aware of:

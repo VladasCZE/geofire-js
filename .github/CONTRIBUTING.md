@@ -99,9 +99,10 @@ release assets and attaches them to a draft GitHub release.
 1. Open a pull request that changes the version in these places:
    - `version` in `packages/geofire/package.json` and `packages/geofire-common/package.json`
    - the `geofire-common` dependency in `packages/geofire/package.json`
-   - `package-lock.json`, by running `npm install --package-lock-only`
+   - `package-lock.json`, by running `npm install --package-lock-only --ignore-scripts`
    - the header comment in `packages/geofire/src/GeoFire.ts`
    - the file names and version numbers in `README.md`
+   - `docs/migration.md`, if the release contains breaking changes
 2. After the pull request is merged, tag the merge commit on `master` and push the tag:
 
    ```bash
