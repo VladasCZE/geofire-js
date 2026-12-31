@@ -32,6 +32,14 @@
   "browser": "dist/geofire/geofire.min.js",
   "module": "dist/geofire/index.esm.js",
   "typings": "dist/geofire/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/geofire/index.d.ts",
+      "import": "./dist/geofire/index.mjs",
+      "require": "./dist/geofire/index.cjs.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist/**",
     "LICENSE",
