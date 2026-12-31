@@ -11,8 +11,13 @@
     "strict": true,
     "noImplicitAny": false,
     "outDir": "dist/geofire",
+    "rootDir": "src",
     "sourceMap": false,
-    "target": "es2015"
+    "target": "es2015",
+    "types": [
+      "mocha",
+      "node"
+    ]
   },
   "include": [
     "src"
