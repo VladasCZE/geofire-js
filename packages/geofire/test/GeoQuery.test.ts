@@ -105,6 +105,35 @@ describe('GeoQuery Tests:', () => {
       expect(geoQueries[0].radius()).to.equal(100);
     });
 
+    it('updateCriteria() updates query criteria when given a radius of 0', () => {
+      geoQueries.push(geoFire.query({ center: [1, 2], radius: 1000 }));
+
+      geoQueries[0].updateCriteria({ radius: 0 });
+
+      expect(geoQueries[0].center()).to.deep.equal([1, 2]);
+      expect(geoQueries[0].radius()).to.equal(0);
+    });
+
+    it('updateCriteria() fires \'key_exited\' callback for locations away from the center when the radius is updated to 0', () => {
+      const exitedKeys: string[] = [];
+
+      geoQueries.push(geoFire.query({ center: [1, 2], radius: 1000 }));
+      geoQueries[0].on('key_exited', (key) => {
+        exitedKeys.push(key);
+      });
+
+      return geoFire.set({
+        'loc1': [1, 2],
+        'loc2': [1, 2.001]
+      }).then(() => {
+        geoQueries[0].updateCriteria({ radius: 0 });
+
+        return wait(100);
+      }).then(() => {
+        expect(exitedKeys).to.deep.equal(['loc2']);
+      });
+    });
+
     it('updateCriteria() fires \'key_entered\' callback for locations which now belong to the GeoQuery', (done) => {
       const cl = new Checklist(['p1', 'p2', 'loc1 entered', 'loc4 entered'], expect, done);
 
