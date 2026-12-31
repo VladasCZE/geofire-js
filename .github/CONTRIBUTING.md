@@ -7,6 +7,7 @@ Thank you for contributing to the Firebase community!
  - [Have a feature request?](#feature)
  - [Want to submit a pull request?](#submit)
  - [Need to get set up locally?](#local-setup)
+ - [Need to cut a release?](#release)
 
 
 ## <a name="question"></a>Have a usage question?
@@ -88,3 +89,29 @@ $ npm run coverage  # generate coverage reports
 ```
 
 The output files for each package are written to their respective `packages/<package>/dist/` directory.
+
+
+## <a name="release"></a>Need to cut a release?
+
+Pushing a `v<version>` tag starts the [release workflow](workflows/release.yaml), which builds the
+release assets and attaches them to a draft GitHub release.
+
+1. Open a pull request that changes the version in these places:
+   - `version` in `packages/geofire/package.json` and `packages/geofire-common/package.json`
+   - the `geofire-common` dependency in `packages/geofire/package.json`
+   - `package-lock.json`, by running `npm install --package-lock-only`
+   - the header comment in `packages/geofire/src/GeoFire.ts`
+   - the file names and version numbers in `README.md`
+2. After the pull request is merged, tag the merge commit on `master` and push the tag:
+
+   ```bash
+   $ git tag v7.1.0
+   $ git push origin v7.1.0
+   ```
+
+3. The workflow runs the linter and the tests. It fails if the tag does not match the package
+   versions or is not on `master`. Otherwise it creates a draft release with four assets: the ES
+   module bundle `geofire-<version>.js`, the minified UMD bundle `geofire-<version>.min.js`, and the
+   npm tarballs `geofire-<version>.tgz` and `geofire-common-<version>.tgz`.
+4. Edit the generated notes of the draft on the
+   [releases page](https://github.com/VladasCZE/geofire-js/releases) and publish it.
