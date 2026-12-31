@@ -22,7 +22,7 @@ jobs:
           path: ~/.npm
           key: ${{ runner.os }}-node-24.x-${{ hashFiles('**/package-lock.json') }}
 
-      - run: npm install
+      - run: npm ci
       - run: npm run lint
       - name: Run tests against emulator
         run: |
