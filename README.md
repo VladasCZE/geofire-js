@@ -41,6 +41,15 @@ $ npm install                                  # installs the dependencies and b
 $ npm pack --workspaces --pack-destination ..  # writes the two tarballs next to the clone
 ```
 
+If you do not want to build the tarballs yourself, download them from the
+[`v8.0.0` release](https://github.com/VladasCZE/geofire-js/releases/tag/v8.0.0) instead:
+
+* [`geofire-8.0.0.tgz`](https://github.com/VladasCZE/geofire-js/releases/download/v8.0.0/geofire-8.0.0.tgz)
+* [`geofire-common-8.0.0.tgz`](https://github.com/VladasCZE/geofire-js/releases/download/v8.0.0/geofire-common-8.0.0.tgz)
+
+Do not pass these links to `npm install`. npm 12 blocks installs from a URL by default and stops
+with an `EALLOWREMOTE` error.
+
 Then install both tarballs in your own project, along with the Firebase peer dependency:
 
 ```bash
@@ -49,6 +58,8 @@ $ npm install path/to/geofire-common-8.0.0.tgz path/to/geofire-8.0.0.tgz firebas
 
 Install both tarballs in the same command. `geofire` depends on `geofire-common` `8.0.0`, which is
 not on npm either. `geofire` requires `firebase` `13.5.1` exactly, and npm selects that version.
+
+Commit the tarballs with your project, because `package.json` refers to them by file path.
 
 ### HTML
 
